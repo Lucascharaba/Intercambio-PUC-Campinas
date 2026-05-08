@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Intercâmbio Internacional | Lucas Carvalho</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --blue: #1a56db; --dark: #0f172a; --gray: #64748b; --light: #f8fafc; --accent: #3b82f6; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--light); color: var(--dark); line-height: 1.7; }
+    nav { position: fixed; top: 0; left: 0; right: 0; background: rgba(255,255,255,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid #e2e8f0; z-index: 100; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    nav .logo { font-weight: 700; font-size: 1rem; color: var(--blue); letter-spacing: -0.5px; }
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul a { text-decoration: none; font-size: 0.875rem; font-weight: 500; color: var(--gray); transition: color 0.2s; }
+    nav ul a:hover { color: var(--blue); }
+    .hero { min-height: 100vh; background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #1a56db 100%); display: flex; align-items: center; justify-content: center; text-align: center; padding: 6rem 2rem 4rem; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; width: 600px; height: 600px; background: rgba(59,130,246,0.15); border-radius: 50%; top: -100px; right: -100px; }
+    .hero::after { content: ''; position: absolute; width: 400px; height: 400px; background: rgba(59,130,246,0.1); border-radius: 50%; bottom: -80px; left: -80px; }
+    .hero-content { position: relative; z-index: 1; max-width: 760px; }
+    .hero-tag { display: inline-block; background: rgba(59,130,246,0.2); border: 1px solid rgba(59,130,246,0.4); color: #93c5fd; font-size: 0.8rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; padding: 0.4rem 1rem; border-radius: 999px; margin-bottom: 1.5rem; }
+    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 900; color: #fff; line-height: 1.15; letter-spacing: -1.5px; margin-bottom: 1.2rem; }
+    .hero h1 span { color: #60a5fa; }
+    .hero p { font-size: 1.1rem; color: #94a3b8; max-width: 560px; margin: 0 auto 2.5rem; }
+    .hero-meta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .hero-meta span { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); color: #cbd5e1; font-size: 0.82rem; padding: 0.4rem 1rem; border-radius: 999px; }
+    .scroll-hint { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); color: #475569; font-size: 0.78rem; display: flex; flex-direction: column; align-items: center; gap: 0.4rem; animation: bounce 2s infinite; }
+    .scroll-hint::after { content: 'Role para baixo'; }
+    @keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+    section { padding: 5rem 2rem; }
+    .container { max-width: 860px; margin: 0 auto; }
+    .section-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--blue); margin-bottom: 0.6rem; }
+    .section-title { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; letter-spacing: -0.8px; margin-bottom: 1rem; color: var(--dark); }
+    .section-subtitle { font-size: 1rem; color: var(--gray); max-width: 600px; margin-bottom: 3rem; }
+    #sobre { background: #fff; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem; }
+    .about-card { background: var(--light); border: 1px solid #e2e8f0; border-radius: 16px; padding: 1.8rem; }
+    .about-card .icon { font-size: 2rem; margin-bottom: 0.8rem; }
+    .about-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .about-card p { font-size: 0.9rem; color: var(--gray); }
+    #requisitos { background: var(--light); }
+    .req-list { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+    .req-item { display: flex; align-items: flex-start; gap: 1rem; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.2rem 1.5rem; }
+    .req-check { width: 28px; height: 28px; min-width: 28px; background: #dbeafe; color: var(--blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; margin-top: 2px; }
+    .req-item p { font-size: 0.95rem; color: var(--dark); }
+    #analise { background: #fff; }
+    .analise-box { background: linear-gradient(135deg, #0f172a, #1e3a5f); border-radius: 20px; padding: 3rem; color: #fff; position: relative; overflow: hidden; margin-top: 2rem; }
+    .analise-box p { font-size: 1rem; line-height: 1.85; color: #cbd5e1; margin-bottom: 1.2rem; position: relative; z-index: 1; }
+    .analise-box p:last-of-type { margin-bottom: 0; }
+    .word-count { display: inline-block; margin-top: 1.5rem; background: rgba(59,130,246,0.2); color: #93c5fd; font-size: 0.78rem; font-weight: 600; padding: 0.3rem 0.9rem; border-radius: 999px; position: relative; z-index: 1; }
+    #depoimentos { background: var(--light); }
+    .dep-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
+    .dep-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 1.8rem; }
+    .dep-card blockquote { font-size: 0.95rem; color: var(--gray); font-style: italic; margin-bottom: 1.2rem; line-height: 1.7; }
+    .dep-author strong { display: block; font-size: 0.9rem; font-weight: 700; color: var(--dark); }
+    .dep-author span { font-size: 0.8rem; color: var(--blue); }
+    #contato { background: #fff; }
+    .contato-box { background: var(--light); border: 1px solid #e2e8f0; border-radius: 16px; padding: 2rem; margin-top: 2rem; display: flex; flex-direction: column; gap: 0.8rem; }
+    .contato-item { display: flex; align-items: center; gap: 0.8rem; font-size: 0.95rem; color: var(--dark); }
+    footer { background: var(--dark); color: #475569; text-align: center; padding: 2rem; font-size: 0.82rem; }
+    footer strong { color: #94a3b8; }
+    @media (max-width: 640px) { .about-grid, .dep-grid { grid-template-columns: 1fr; } .analise-box { padding: 2rem 1.5rem; } nav ul { display: none; } }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">Lucas Carvalho</div>
+    <ul>
+      <li><a href="#sobre">O Programa</a></li>
+      <li><a href="#requisitos">Requisitos</a></li>
+      <li><a href="#analise">Analise</a></li>
+      <li><a href="#depoimentos">Depoimentos</a></li>
+      <li><a href="#contato">Contato DRE</a></li>
+    </ul>
+  </nav>
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-tag">Atividade Autonoma -- PUC Campinas</div>
+      <h1>Intercambio Internacional:<br/><span>Uma Janela para o Mundo</span></h1>
+      <p>Explorando os Programas de Intercambio da PUC Campinas e sua relevancia para a formacao em Engenharia de Controle e Automacao.</p>
+      <div class="hero-meta">
+        <span>Lucas Carvalho</span>
+        <span>Engenharia de Controle e Automacao</span>
+        <span>PUC Campinas</span>
+        <span>1 Semestre 2026</span>
+      </div>
+    </div>
+    <div class="scroll-hint"></div>
+  </section>
+  <section id="sobre">
+    <div class="container">
+      <div class="section-label">O Programa</div>
+      <h2 class="section-title">O que e o Intercambio na PUC Campinas?</h2>
+      <p class="section-subtitle">O DRE mantem acordos com dezenas de universidades em todos os continentes, oferecendo ao aluno a chance de estudar no exterior por 6 meses a 1 ano.</p>
+      <div class="about-grid">
+        <div class="about-card"><div class="icon">🌍</div><h3>Intercambio Academico</h3><p>Estudo em universidade parceira no exterior por 6 meses a 1 ano. Mensalidades isentas em ambas as instituicoes.</p></div>
+        <div class="about-card"><div class="icon">💻</div><h3>COIL Online</h3><p>Projetos colaborativos com estudantes de outros paises sem sair do Brasil. Parceria com a SUNY (State University of New York).</p></div>
+        <div class="about-card"><div class="icon">🇺🇸</div><h3>Escritorio EducationUSA</h3><p>Centro de orientacao afiliado ao Departamento de Estado dos EUA, na Reitoria da PUC Campinas.</p></div>
+        <div class="about-card"><div class="icon">🤝</div><h3>Buddy Program</h3><p>Apadrinhamento de alunos estrangeiros. Experiencia intercultural sem sair do pais, com emissao de certificado.</p></div>
+      </div>
+    </div>
+  </section>
+  <section id="requisitos">
+    <div class="container">
+      <div class="section-label">Como Participar</div>
+      <h2 class="section-title">Requisitos e Processo Seletivo</h2>
+      <p class="section-subtitle">O processo seletivo abre uma vez ao ano, entre dezembro e fevereiro, para intercambio no segundo semestre.</p>
+      <div class="req-list">
+        <div class="req-item"><div class="req-check">1</div><p><strong>Estar regularmente matriculado</strong> na PUC Campinas.</p></div>
+        <div class="req-item"><div class="req-check">2</div><p><strong>Ter cursado no minimo 1 ano academico</strong> (2 semestres) na universidade.</p></div>
+        <div class="req-item"><div class="req-check">3</div><p><strong>Media aritmetica geral igual ou superior a 7,0</strong> no historico escolar.</p></div>
+        <div class="req-item"><div class="req-check">4</div><p><strong>Atender aos pre-requisitos do edital</strong>, incluindo proficiencia no idioma do pais de destino.</p></div>
+        <div class="req-item"><div class="req-check">5</div><p><strong>Passar pelas duas fases do processo seletivo:</strong> avaliacao pela PUC Campinas e pela instituicao parceira.</p></div>
+      </div>
+    </div>
+  </section>
+  <section id="analise">
+    <div class="container">
+      <div class="section-label">Analise e Reflexao</div>
+      <h2 class="section-title">Minha Perspectiva sobre o Intercambio</h2>
+      <p class="section-subtitle">Um olhar pessoal sobre os beneficios, desafios e relevancia dessa oportunidade para a minha trajetoria.</p>
+      <div class="analise-box">
+        <p>Ainda no primeiro semestre do curso de Engenharia de Controle e Automacao da PUC Campinas, ja consigo perceber que escolhi uma area de enorme complexidade e potencial. Foi exatamente essa complexidade que me atraiu para a engenharia: a possibilidade de entender e dominar sistemas sofisticados, criar solucoes reais e, no futuro, liderar meu proprio negocio nesse setor. Com esse objetivo em mente, ao pesquisar as oportunidades extraclasse da universidade, uma se destacou imediatamente: os Programas de Intercambio Internacional.</p>
+        <p>O programa e gerenciado pelo Departamento de Relacoes Externas (DRE) da PUC Campinas, que mantem acordos de cooperacao com dezenas de universidades parceiras em todos os continentes. O aluno pode estudar no exterior por um periodo de seis meses a um ano, sem pagar mensalidade nem na PUC Campinas nem na instituicao estrangeira. Destinos como Estados Unidos, Canada e paises europeus como a Espanha estao entre as opcoes disponiveis, exatamente as regioes que mais me interessam.</p>
+        <p>Para um estudante que almeja empreender na area de automacao e tecnologia, o intercambio vai muito alem de uma experiencia academica. Paises como Alemanha, Estados Unidos e Reino Unido sao bercos de empresas que lideram a automacao industrial e a Industria 4.0 globalmente. Vivenciar de perto como esses ecossistemas funcionam e um aprendizado impossivel de ser replicado em sala de aula.</p>
+        <p>Entre os beneficios que mais valorizo estao a construcao de uma rede de contatos internacional desde a graduacao, a fluencia em um segundo idioma, a exposicao a metodologias de ensino de ponta, e o desenvolvimento de autonomia e resiliencia -- caracteristicas essenciais para quem quer empreender.</p>
+        <p>Os desafios sao reais. O processo seletivo exige media igual ou superior a 7,0 e pelo menos dois semestres concluidos, o que significa que preciso me dedicar ja neste primeiro semestre. O planejamento financeiro para custear moradia e despesas no exterior tambem exige antecedencia.</p>
+        <p>O intercambio, para mim, nao e um sonho distante: e uma etapa estrategica da minha formacao. Quero chegar ao mercado de trabalho e ao meu futuro negocio com uma visao de mundo que poucos tem. E esse caminho comeca aqui, na PUC Campinas, com a decisao de buscar mais do que o basico.</p>
+        <span class="word-count">aproximadamente 490 palavras</span>
+      </div>
+    </div>
+  </section>
+  <section id="depoimentos">
+    <div class="container">
+      <div class="section-label">Experiencias Reais</div>
+      <h2 class="section-title">O que dizem os intercambistas</h2>
+      <p class="section-subtitle">Relatos de alunos da PUC Campinas que viveram a experiencia do intercambio.</p>
+      <div class="dep-grid">
+        <div class="dep-card"><blockquote>"Antes de tudo, quero dizer que esse intercambio foi a melhor experiencia da minha vida, onde se cumpriu um sonho de infancia."</blockquote><div class="dep-author"><strong>Angela Ap. Luiz</strong><span>Universidad del Rosario -- Colombia</span></div></div>
+        <div class="dep-card"><blockquote>"Quando cheguei ao Canada, estava muito frio e, pela primeira vez, eu vi neve, o que eu achei incrivel! Tudo estava pronto para a minha chegada."</blockquote><div class="dep-author"><strong>Daniella Souza Fiore</strong><span>Brandon University -- Canada</span></div></div>
+      </div>
+    </div>
+  </section>
+  <section id="contato">
+    <div class="container">
+      <div class="section-label">Mais Informacoes</div>
+      <h2 class="section-title">Contato com o DRE</h2>
+      <p class="section-subtitle">O Departamento de Relacoes Externas esta localizado na Reitoria da PUC Campinas - Campus 1.</p>
+      <div class="contato-box">
+        <div class="contato-item">📍 Reitoria da PUC Campinas - Campus 1</div>
+        <div class="contato-item">🕐 Segunda a sexta, das 8h30 as 16h30 (mediante agendamento)</div>
+        <div class="contato-item">📞 +55 (19) 3343-5844</div>
+        <div class="contato-item">✉️ dre.atendimento@puc-campinas.edu.br</div>
+        <div class="contato-item">🔗 <a href="https://www.puc-campinas.edu.br/internacional/" target="_blank" style="color: var(--blue);">puc-campinas.edu.br/internacional</a></div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <p>Trabalho desenvolvido por <strong>Lucas Carvalho</strong> -- Engenharia de Controle e Automacao -- PUC Campinas -- 2026</p>
+    <p style="margin-top: 0.4rem;">Atividade: Descobrindo Oportunidades Extraclasse</p>
+  </footer>
+</body>
+</html>
